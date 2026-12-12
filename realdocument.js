@@ -588,8 +588,8 @@ function renderRequestsTable() {
           <button class="btn btn-approve btn-sm" onclick="handleRequest(${r.id})">Approve</button>
           <button class="btn btn-reject  btn-sm" onclick="openDenyModal(${r.id})">Reject</button>
         ` : (r.status === 'Rejected' && r.rejection_reason
-              ? `<span style="font-size:0.78rem;color:var(--danger)" title="${r.rejection_reason}">Reason: ${r.rejection_reason.slice(0,20)}${r.rejection_reason.length > 20 ? '…' : ''}</span>`
-              : `<span style="font-size:0.8rem;color:var(--text-3)">—</span>`) }
+              ? `<span style="font-size:var(--fs-xs);color:var(--danger)" title="${r.rejection_reason}">Reason: ${r.rejection_reason.slice(0,20)}${r.rejection_reason.length > 20 ? '…' : ''}</span>`
+              : `<span style="font-size:var(--fs-xs);color:var(--text-3)">—</span>`) }
       </td>
     </tr>`).join('');
 }
