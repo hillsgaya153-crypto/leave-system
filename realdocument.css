@@ -52,7 +52,7 @@
 }
 
 *{ box-sizing:border-box; }
-body{ margin:0; background:#fbe4e7; font-family:'DM Sans', sans-serif; color:var(--text-1); }
+body{ margin:0; background:#fbe4e7; font-family:'DM Sans', sans-serif; color:var(--text-1); overflow-wrap:anywhere; }
 .hidden{ display:none !important; }
 :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 button{ font-family:inherit; font-size:var(--fs-sm); }
@@ -105,7 +105,7 @@ h1, h2{ font-size:var(--fs-xl); }
 .auth-field input:focus, .auth-field select:focus{ border-color:var(--accent); }
 
 .form-row{ display:flex; gap:10px; }
-.form-row .auth-field{ flex:1; }
+.form-row .auth-field{ flex:1; min-width:0; }
 
 /* Remember me / forgot password row */
 .auth-extra-row{ display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:var(--fs-sm); }
@@ -161,13 +161,13 @@ h1, h2{ font-size:var(--fs-xl); }
 .card .alert{ margin-top:16px; }
 
 /* ---------- Nav ---------- */
-nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 24px; background:var(--surface); box-shadow:var(--shadow); }
+nav{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 24px; background:var(--surface); box-shadow:var(--shadow); }
 .nav-brand{ flex:none; display:flex; align-items:center; gap:8px; font-weight:700; }
 .nav-dot{ width:10px; height:10px; border-radius:50%; background:var(--accent); }
 .nav-right{ display:flex; align-items:center; gap:12px; min-width:0; }
 .nav-role, .nav-user{ display:none; }
 .nav-role.show, .nav-user.show{ display:inline; }
-.nav-role{ font-size:var(--fs-xs); color:var(--text-3); text-transform:uppercase; }
+.nav-role{ font-size:var(--fs-xs); color:var(--text-3); text-transform:uppercase; white-space:nowrap; }
 .nav-user{ font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
 /* ---------- Page layout ---------- */
@@ -191,7 +191,7 @@ nav{ display:flex; align-items:center; justify-content:space-between; padding:14
 /* ---------- Cards / forms ---------- */
 .card{ background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin-bottom:20px; }
 .card-title{ font-size:var(--fs-lg); font-weight:700; margin-bottom:14px; }
-.field{ flex:1; margin-bottom:16px; }
+.field{ flex:1; min-width:0; margin-bottom:16px; }
 .field label{ display:block; margin-bottom:6px; font-weight:600; color:var(--text-2); }
 .field input, .field select, .field textarea{ width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; font-family:inherit; }
 
@@ -227,7 +227,7 @@ nav{ display:flex; align-items:center; justify-content:space-between; padding:14
 /* ---------- Tables ---------- */
 .table-wrap{ overflow-x:auto; }
 table{ width:100%; border-collapse:collapse; }
-th, td{ text-align:left; padding:10px; border-bottom:1px solid var(--border); }
+th, td{ overflow-wrap:break-word; text-align:left; padding:10px; border-bottom:1px solid var(--border); }
 th{ font-size:var(--fs-xs); text-transform:uppercase; color:var(--text-3); }
 .td-actions{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
 
@@ -235,7 +235,7 @@ th{ font-size:var(--fs-xs); text-transform:uppercase; color:var(--text-3); }
 .empty-icon{ display:block; font-size:var(--fs-xl); margin-bottom:8px; }
 
 /* ---------- Badges (leave request status) ---------- */
-.badge{ padding:3px 10px; border-radius:20px; font-size:var(--fs-xs); font-weight:600; }
+.badge{ white-space:nowrap; padding:3px 10px; border-radius:20px; font-size:var(--fs-xs); font-weight:600; }
 .badge-pending{ background:var(--warning-bg); color:var(--warning-text); }
 .badge-approved{ background:var(--success-bg); color:var(--success-text); }
 .badge-rejected{ background:var(--danger-bg); color:var(--danger-text); }
@@ -245,7 +245,8 @@ th{ font-size:var(--fs-xs); text-transform:uppercase; color:var(--text-3); }
 .history-item:last-child{ border-bottom:none; }
 .history-type{ font-weight:600; }
 .history-dates{ font-size:var(--fs-sm); color:var(--text-3); margin-top:2px; }
-.history-side{ display:flex; align-items:center; gap:12px; }
+.history-meta{ min-width:0; }
+.history-side{ flex:none; display:flex; align-items:center; gap:12px; white-space:nowrap; }
 .history-days{ font-weight:700; color:var(--accent); }
 
 /* ---------- HR department cards ---------- */
@@ -256,3 +257,8 @@ th{ font-size:var(--fs-xs); text-transform:uppercase; color:var(--text-3); }
 .dept-card-row span{ font-weight:700; color:var(--accent); margin-right:6px; }
 
 footer{ text-align:center; padding:20px; color:var(--text-3); font-size:var(--fs-sm); }
+
+/* ---------- Narrow screens (320px and up) ---------- */
+@media (max-width: 480px){
+  .balance-row, .stats-grid{ grid-template-columns:repeat(2,1fr); }
+}
