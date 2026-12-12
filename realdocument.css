@@ -16,17 +16,27 @@
   --border:var(--gray-300);
 
   --accent:#ff0000;
-  --accent-hover:#ff1010;
-  --accent-light:#eaf3ff;
+  --accent-hover:#d90000;
+  --accent-light:#fde6e8;
 
-  --danger:#dc3545;
-  --danger-light:#f8d7da;
+  /* Status colours, derived from the palette: error is the accent red
+     deepened; success and warning are warm-shifted to sit beside it. */
+  --danger:#cc0000;
+  --danger-hover:#a80000;
+  --danger-bg:#fde4e4;
+  --danger-border:#f0bcbc;
+  --danger-text:#8a0f0f;
 
-  --success:#28a745;
-  --success-light:#e6f6ea;
+  --success:#2e8540;
+  --success-hover:#246a33;
+  --success-bg:#e5f3e7;
+  --success-border:#bcdcc3;
+  --success-text:#1d5a2b;
 
-  --amber:#e0a800;
-  --amber-light:#fff3cd;
+  --warning:#d98b00;
+  --warning-bg:#fdf0d4;
+  --warning-border:#f0d39a;
+  --warning-text:#7a4d00;
 
   --surface2:var(--gray-100);
   --radius:10px;
@@ -68,8 +78,8 @@ body{ margin:0; background:#fbe4e7; font-family:'DM Sans', sans-serif; color:var
 
 .auth-msg{ display:none; text-align:center; margin-bottom:16px; font-size:0.9em; padding:8px; border-radius:8px; }
 .auth-msg.show{ display:block; }
-.auth-msg.error{ color:#7a1f27; background:var(--danger-light); }
-.auth-msg.success{ color:#1e5e2f; background:var(--success-light); }
+.auth-msg.error{ color:var(--danger-text); background:var(--danger-bg); }
+.auth-msg.success{ color:var(--success-text); background:var(--success-bg); }
 
 .auth-tabs{ display:flex; margin-bottom:20px; border-bottom:1px solid var(--border); }
 .auth-tab{ white-space:nowrap; flex:1; padding:10px; border:none; background:none; cursor:pointer; color:var(--text-3); font-weight:600; border-bottom:2px solid transparent; }
@@ -102,9 +112,9 @@ body{ margin:0; background:#fbe4e7; font-family:'DM Sans', sans-serif; color:var
 .btn-full{ width:100%; }
 .btn-sm{ padding:6px 12px; font-size:0.85em; }
 .btn-approve{ background:var(--success); color:#fff; }
-.btn-approve:hover{ background:#218a38; }
+.btn-approve:hover{ background:var(--success-hover); }
 .btn-reject{ background:var(--danger); color:#fff; }
-.btn-reject:hover{ background:#c62233; }
+.btn-reject:hover{ background:var(--danger-hover); }
 .auth-card .btn-primary{ padding:16px; border-radius:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; box-shadow:0 6px 14px rgba(255,0,0,0.35); }
 
 /* Spinner — used by login/signup/submit buttons while loading */
@@ -133,8 +143,8 @@ body{ margin:0; background:#fbe4e7; font-family:'DM Sans', sans-serif; color:var
 
 /* ---------- Alerts ---------- */
 .alert{ display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:6px; font-size:0.9em; }
-.alert-success{ background:var(--success-light); color:#1e5e2f; }
-.alert-error{ background:var(--danger-light); color:#7a1f27; }
+.alert-success{ background:var(--success-bg); color:var(--success-text); }
+.alert-error{ background:var(--danger-bg); color:var(--danger-text); }
 .field-hint{ font-size:0.8em; color:var(--text-3); margin-top:4px; }
 .duration-hint{ margin:0 0 16px; }
 .card .alert{ margin-top:16px; }
@@ -189,15 +199,19 @@ nav{ display:flex; align-items:center; justify-content:space-between; padding:14
 .cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
 .day-cell{ aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:0.85em; background:var(--surface2); }
 .day-cell.empty{ background:transparent; }
-.day-cell.available{ background:var(--accent-light); }
-.day-cell.booked{ background:var(--danger-light); }
-.day-cell.pending-day{ background:var(--amber-light); }
+.day-cell.available{ background:var(--success-bg); }
+.day-cell.booked{ background:var(--danger-bg); }
+.day-cell.pending-day{ background:var(--warning-bg); }
 .day-cell.weekend{ background:var(--surface2); color:var(--text-3); }
 .day-cell.past{ color:var(--text-3); }
 .day-cell.today-cell{ outline:2px solid var(--accent); }
 .legend{ display:flex; gap:16px; margin-top:14px; flex-wrap:wrap; }
 .legend-item{ display:flex; align-items:center; gap:6px; font-size:0.8em; color:var(--text-2); }
-.legend-swatch{ width:14px; height:14px; border-radius:4px; }
+.legend-swatch{ width:14px; height:14px; border-radius:4px; border:1px solid var(--border); }
+.swatch-available{ background:var(--success-bg); border-color:var(--success-border); }
+.swatch-leave{ background:var(--danger-bg); border-color:var(--danger-border); }
+.swatch-pending{ background:var(--warning-bg); border-color:var(--warning-border); }
+.swatch-weekend{ background:var(--surface2); }
 
 /* ---------- Tables ---------- */
 .table-wrap{ overflow-x:auto; }
@@ -211,9 +225,9 @@ th{ font-size:0.8em; text-transform:uppercase; color:var(--text-3); }
 
 /* ---------- Badges (leave request status) ---------- */
 .badge{ padding:3px 10px; border-radius:20px; font-size:0.75em; font-weight:600; }
-.badge-pending{ background:var(--amber-light); color:#8a6100; }
-.badge-approved{ background:var(--success-light); color:#1e5e2f; }
-.badge-rejected{ background:var(--danger-light); color:#7a1f27; }
+.badge-pending{ background:var(--warning-bg); color:var(--warning-text); }
+.badge-approved{ background:var(--success-bg); color:var(--success-text); }
+.badge-rejected{ background:var(--danger-bg); color:var(--danger-text); }
 
 /* ---------- Leave history list ---------- */
 .history-item{ display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--border); gap:12px; }
