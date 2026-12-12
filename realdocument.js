@@ -7,6 +7,11 @@ const db = SUPABASE_URL && SUPABASE_ANON ? createClient(SUPABASE_URL, SUPABASE_A
 
 const DEPT_LABELS = { Engineering: 'CCR', salesHR: 'Risk', finance: 'Finance', operations: 'IT' };
 function deptLabel(d) { return DEPT_LABELS[d] || d || '—'; }
+// Escape any value before it goes into an HTML string (innerHTML / attributes).
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 function roleLabel(r) { return { employee: 'Employee', team_lead: 'Team Lead', hr: 'HR', admin: 'Admin' }[r] || r; }
 
 function ensureSupabaseConfig() {
@@ -406,14 +411,14 @@ function renderHistoryList() {
   list.innerHTML = items.map(r => `
     <div class="history-item">
       <div class="history-meta">
-        <div class="history-type">${r.leave_type} Leave</div>
-        <div class="history-dates">${formatDate(r.start_date)} – ${formatDate(r.end_date)}${r.reason ? ` · ${r.reason}` : ''}</div>
-        ${r.status === 'Rejected' && r.rejection_reason ? `<div class="history-dates" style="color:var(--danger)">Reason: ${r.rejection_reason}</div>` : ''}
-        ${r.document_path ? `<div class="history-dates"><a href="#" onclick="viewDocument('${r.document_path}'); return false;">View document</a></div>` : ''}
+        <div class="history-type">${esc(r.leave_type)} Leave</div>
+        <div class="history-dates">${formatDate(r.start_date)} – ${formatDate(r.end_date)}${r.reason ? ` · ${esc(r.reason)}` : ''}</div>
+        ${r.status === 'Rejected' && r.rejection_reason ? `<div class="history-dates" style="color:var(--danger)">Reason: ${esc(r.rejection_reason)}</div>` : ''}
+        ${r.document_path ? `<div class="history-dates"><a href="#" data-action="view-doc" data-path="${esc(r.document_path)}">View document</a></div>` : ''}
       </div>
       <div class="history-side">
-        <div class="history-days">${r.days}d</div>
-        <span class="badge badge-${r.status.toLowerCase()}">${r.status}</span>
+        <div class="history-days">${esc(r.days)}d</div>
+        <span class="badge badge-${esc(String(r.status).toLowerCase())}">${esc(r.status)}</span>
       </div>
     </div>`).join('');
 }
@@ -476,29 +481,29 @@ function renderDeptCards(stats) {
   }
   wrap.innerHTML = `<div class="dept-grid">` + stats.map(s => `
     <div class="dept-card">
-      <div class="dept-card-title">${deptLabel(s.department)}</div>
-      <div class="dept-card-row"><span>${s.headcount}</span>employees</div>
-      <div class="dept-card-row"><span>${s.on_leave_today}</span>on leave today</div>
-      <div class="dept-card-row"><span>${s.pending_count}</span>pending requests</div>
+      <div class="dept-card-title">${esc(deptLabel(s.department))}</div>
+      <div class="dept-card-row"><span>${esc(s.headcount)}</span>employees</div>
+      <div class="dept-card-row"><span>${esc(s.on_leave_today)}</span>on leave today</div>
+      <div class="dept-card-row"><span>${esc(s.pending_count)}</span>pending requests</div>
     </div>`).join('') + `</div>`;
 }
 
 function renderDeptTable(stats) {
   document.getElementById('hr-dept-tbody').innerHTML = stats.map(s => `
     <tr>
-      <td class="td-name">${deptLabel(s.department)}</td>
-      <td>${s.headcount}</td>
-      <td>${s.on_leave_today}</td>
-      <td>${s.pending_count}</td>
-      <td>${s.approved_this_month}</td>
+      <td class="td-name">${esc(deptLabel(s.department))}</td>
+      <td>${esc(s.headcount)}</td>
+      <td>${esc(s.on_leave_today)}</td>
+      <td>${esc(s.pending_count)}</td>
+      <td>${esc(s.approved_this_month)}</td>
     </tr>`).join('');
 }
 
 function renderHRDeptFilter() {
   const depts = [...new Set(allProfiles.map(p => p.department))].sort();
   const wrap = document.getElementById('hr-dept-filter');
-  wrap.innerHTML = `<button class="filter-btn active" onclick="filterHRDept(this,'all')">All Departments</button>` +
-    depts.map(d => `<button class="filter-btn" onclick="filterHRDept(this,'${d}')">${deptLabel(d)}</button>`).join('');
+  wrap.innerHTML = `<button class="filter-btn active" data-action="hr-dept" data-dept="all">All Departments</button>` +
+    depts.map(d => `<button class="filter-btn" data-action="hr-dept" data-dept="${esc(d)}">${esc(deptLabel(d))}</button>`).join('');
 }
 
 function filterHRDept(btn, dept) {
@@ -530,12 +535,12 @@ function renderHRRequestsTable() {
   empty.classList.add('hidden');
   tbody.innerHTML = items.map(r => `
     <tr>
-      <td class="td-name">${r.profiles?.full_name ?? '—'}</td>
-      <td class="td-type">${deptLabel(r.profiles?.department)}</td>
-      <td class="td-type">${r.leave_type}</td>
+      <td class="td-name">${esc(r.profiles?.full_name ?? '—')}</td>
+      <td class="td-type">${esc(deptLabel(r.profiles?.department))}</td>
+      <td class="td-type">${esc(r.leave_type)}</td>
       <td class="td-date">${formatDate(r.start_date)} – ${formatDate(r.end_date)}</td>
-      <td>${r.days}d</td>
-      <td><span class="badge badge-${r.status.toLowerCase()}">${r.status}</span></td>
+      <td>${esc(r.days)}d</td>
+      <td><span class="badge badge-${esc(String(r.status).toLowerCase())}">${esc(r.status)}</span></td>
     </tr>`).join('');
 }
 
@@ -577,18 +582,18 @@ function renderRequestsTable() {
   empty.classList.add('hidden');
   tbody.innerHTML = items.map(r => `
     <tr>
-      <td class="td-name">${r.profiles?.full_name ?? '—'}</td>
-      <td class="td-type">${r.leave_type}</td>
+      <td class="td-name">${esc(r.profiles?.full_name ?? '—')}</td>
+      <td class="td-type">${esc(r.leave_type)}</td>
       <td class="td-date">${formatDate(r.start_date)} – ${formatDate(r.end_date)}</td>
-      <td>${r.days}d</td>
-      <td><span class="badge badge-${r.status.toLowerCase()}">${r.status}</span></td>
+      <td>${esc(r.days)}d</td>
+      <td><span class="badge badge-${esc(String(r.status).toLowerCase())}">${esc(r.status)}</span></td>
       <td class="td-actions">
-        ${r.document_path ? `<button class="btn btn-ghost btn-sm" onclick="viewDocument('${r.document_path}')">Document</button>` : ''}
+        ${r.document_path ? `<button class="btn btn-ghost btn-sm" data-action="view-doc" data-path="${esc(r.document_path)}">Document</button>` : ''}
         ${r.status === 'Pending' ? `
-          <button class="btn btn-approve btn-sm" onclick="handleRequest(${r.id})">Approve</button>
-          <button class="btn btn-reject  btn-sm" onclick="openDenyModal(${r.id})">Reject</button>
+          <button class="btn btn-approve btn-sm" data-action="approve" data-id="${esc(r.id)}">Approve</button>
+          <button class="btn btn-reject  btn-sm" data-action="reject" data-id="${esc(r.id)}">Reject</button>
         ` : (r.status === 'Rejected' && r.rejection_reason
-              ? `<span style="font-size:var(--fs-xs);color:var(--danger)" title="${r.rejection_reason}">Reason: ${r.rejection_reason.slice(0,20)}${r.rejection_reason.length > 20 ? '…' : ''}</span>`
+              ? `<span style="font-size:var(--fs-xs);color:var(--danger)" title="${esc(r.rejection_reason)}">Reason: ${esc(r.rejection_reason.slice(0,20))}${r.rejection_reason.length > 20 ? '…' : ''}</span>`
               : `<span style="font-size:var(--fs-xs);color:var(--text-3)">—</span>`) }
       </td>
     </tr>`).join('');
@@ -609,7 +614,7 @@ async function handleRequest(id) {
     showToast('You are not allowed to approve this request.');
     return;
   }
-  const btns = document.querySelectorAll(`[onclick*="handleRequest(${id}"]`);
+  const btns = document.querySelectorAll(`[data-action="approve"][data-id="${CSS.escape(String(id))}"]`);
   btns.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
   const { error } = await db.rpc('approve_leave', { request_id: id });
   if (error) {
@@ -676,19 +681,19 @@ function renderTeamTable() {
       .filter(r => r.user_id === p.id && r.status === 'Approved')
       .reduce((s, r) => s + r.days, 0);
     const roleCell = isAdmin
-      ? `<select id="role-sel-${p.id}" class="role-select">
+      ? `<select id="role-sel-${esc(p.id)}" class="role-select">
           ${['employee', 'team_lead', 'hr', 'admin'].map(r =>
             `<option value="${r}" ${r === p.role ? 'selected' : ''}>${roleLabel(r)}</option>`
           ).join('')}
         </select>
-        <button class="btn btn-ghost btn-sm" onclick="updateRole('${p.id}')">Save</button>`
-      : roleLabel(p.role);
+        <button class="btn btn-ghost btn-sm" data-action="update-role" data-profile-id="${esc(p.id)}">Save</button>`
+      : esc(roleLabel(p.role));
     return `
       <tr>
-        <td class="td-name">${p.full_name}</td>
-        <td class="td-type">${deptLabel(p.department)}</td>
-        <td>${p.annual_left} days</td>
-        <td>${p.sick_left} days</td>
+        <td class="td-name">${esc(p.full_name)}</td>
+        <td class="td-type">${esc(deptLabel(p.department))}</td>
+        <td>${esc(p.annual_left)} days</td>
+        <td>${esc(p.sick_left)} days</td>
         <td>${used} days</td>
         <td>${roleCell}</td>
       </tr>`;
@@ -773,6 +778,21 @@ function showToast(msg) {
   document.body.appendChild(t);
   setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 280); }, 2800);
 }
+// Buttons rendered from database rows carry data-* attributes instead of
+// inline onclick strings, so row values never end up inside JavaScript.
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const findReq = () => allRequests.find(r => String(r.id) === el.dataset.id);
+  switch (el.dataset.action) {
+    case 'view-doc':    e.preventDefault(); viewDocument(el.dataset.path); break;
+    case 'hr-dept':     filterHRDept(el, el.dataset.dept); break;
+    case 'update-role': updateRole(el.dataset.profileId); break;
+    case 'approve':     { const r = findReq(); if (r) handleRequest(r.id); break; }
+    case 'reject':      { const r = findReq(); if (r) openDenyModal(r.id); break; }
+  }
+});
+
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
   if (document.getElementById('login-form').style.display !== 'none') doSignIn();
