@@ -4,8 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Onfon — Leave System</title>
+  <meta name="description" content="Request leave, check your balance, and track applications.">
+  <!-- og:image / twitter:image must be absolute URLs for most crawlers: prefix with the deployed origin. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Onfon">
+  <meta property="og:title" content="Onfon — Leave System">
+  <meta property="og:description" content="Request leave, check your balance, and track applications.">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Onfon Leave System">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Onfon — Leave System">
+  <meta name="twitter:description" content="Request leave, check your balance, and track applications.">
+  <meta name="twitter:image" content="og-image.png">
+  <meta name="twitter:image:alt" content="Onfon Leave System">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
   <script src="config.js"></script>
   <link rel="stylesheet" href="realdocument.css">
 </head>
@@ -135,12 +150,12 @@
           <input type="file" id="leave-document" accept=".doc,.docx,.pdf,.png">
           <div class="field-hint">Any supportive document (.doc or .docx or .png or .PDF), max 10MB. Required.</div>
         </div>
-        <div id="leave-duration-hint" class="field-hint" style="margin-top:-0.75rem; margin-bottom:1rem;"></div>
+        <div id="leave-duration-hint" class="field-hint duration-hint"></div>
         <button class="btn btn-primary" id="submit-leave-btn" onclick="submitLeave()">Submit Request</button>
-        <div class="alert alert-success hidden" id="leave-success" style="margin-top:1rem">
+        <div class="alert alert-success hidden" id="leave-success">
           <span class="alert-icon">✓</span><span id="leave-success-msg">Your leave request has been submitted.</span>
         </div>
-        <div class="alert alert-error hidden" id="leave-error" style="margin-top:1rem">
+        <div class="alert alert-error hidden" id="leave-error">
           <span class="alert-icon">!</span><span id="leave-error-msg">Please fill in all required fields.</span>
         </div>
       </div>
@@ -173,10 +188,10 @@
         </div>
         <div class="cal-grid" id="cal-grid"></div>
         <div class="legend">
-          <div class="legend-item"><div class="legend-swatch" style="background:var(--accent-light);border:1px solid #C8DCAA"></div>Available</div>
-          <div class="legend-item"><div class="legend-swatch" style="background:var(--danger-light);border:1px solid #EAC0C0"></div>On Leave</div>
-          <div class="legend-item"><div class="legend-swatch" style="background:var(--amber-light);border:1px solid #F0D89A"></div>Pending</div>
-          <div class="legend-item"><div class="legend-swatch" style="background:var(--surface2);border:1px solid var(--border)"></div>Weekend</div>
+          <div class="legend-item"><div class="legend-swatch swatch-available"></div>Available</div>
+          <div class="legend-item"><div class="legend-swatch swatch-leave"></div>On Leave</div>
+          <div class="legend-item"><div class="legend-swatch swatch-pending"></div>Pending</div>
+          <div class="legend-item"><div class="legend-swatch swatch-weekend"></div>Weekend</div>
         </div>
       </div>
     </div>
@@ -233,9 +248,9 @@
         </div>
         <div class="cal-grid" id="admin-cal-grid"></div>
         <div class="legend">
-          <div class="legend-item"><div class="legend-swatch" style="background:var(--accent-light);border:1px solid #C8DCAA"></div>Available</div>
-          <div class="legend-item"><div class="legend-swatch" style="background:var(--danger-light);border:1px solid #EAC0C0"></div>On Leave</div>
-          <div class="legend-item"><div class="legend-swatch" style="background:var(--amber-light);border:1px solid #F0D89A"></div>Pending</div>
+          <div class="legend-item"><div class="legend-swatch swatch-available"></div>Available</div>
+          <div class="legend-item"><div class="legend-swatch swatch-leave"></div>On Leave</div>
+          <div class="legend-item"><div class="legend-swatch swatch-pending"></div>Pending</div>
         </div>
       </div>
     </div>
@@ -300,7 +315,7 @@
 
 <div class="overlay hidden" id="denyReasonModal">
   <div class="auth-card" style="max-width:400px">
-    <div class="auth-heading" style="font-size:1.2rem">Reject Request</div>
+    <div class="auth-heading" style="font-size:var(--fs-lg)">Reject Request</div>
     <p class="auth-sub">Provide a reason. The employee will see this.</p>
     <div class="field">
       <textarea id="denyReasonInput" rows="3" placeholder="e.g. Insufficient staffing on requested dates"></textarea>
