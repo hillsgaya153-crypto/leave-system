@@ -135,12 +135,12 @@
           <input type="file" id="leave-document" accept=".doc,.docx,.pdf,.png">
           <div class="field-hint">Any supportive document (.doc or .docx or .png or .PDF), max 10MB. Required.</div>
         </div>
-        <div id="leave-duration-hint" class="field-hint" style="margin-top:-0.75rem; margin-bottom:1rem;"></div>
+        <div id="leave-duration-hint" class="field-hint duration-hint"></div>
         <button class="btn btn-primary" id="submit-leave-btn" onclick="submitLeave()">Submit Request</button>
-        <div class="alert alert-success hidden" id="leave-success" style="margin-top:1rem">
+        <div class="alert alert-success hidden" id="leave-success">
           <span class="alert-icon">✓</span><span id="leave-success-msg">Your leave request has been submitted.</span>
         </div>
-        <div class="alert alert-error hidden" id="leave-error" style="margin-top:1rem">
+        <div class="alert alert-error hidden" id="leave-error">
           <span class="alert-icon">!</span><span id="leave-error-msg">Please fill in all required fields.</span>
         </div>
       </div>

@@ -411,7 +411,7 @@ function renderHistoryList() {
         ${r.status === 'Rejected' && r.rejection_reason ? `<div class="history-dates" style="color:var(--danger)">Reason: ${r.rejection_reason}</div>` : ''}
         ${r.document_path ? `<div class="history-dates"><a href="#" onclick="viewDocument('${r.document_path}'); return false;">View document</a></div>` : ''}
       </div>
-      <div style="display:flex;align-items:center;gap:.75rem">
+      <div class="history-side">
         <div class="history-days">${r.days}d</div>
         <span class="badge badge-${r.status.toLowerCase()}">${r.status}</span>
       </div>

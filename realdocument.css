@@ -56,7 +56,7 @@ body{ margin:0; background:#fbe4e7; font-family:'DM Sans', sans-serif; color:var
 .auth-heading{ font-size:1.4em; font-weight:bold; color:var(--text-1); text-align:center; margin:0 0 4px; }
 .auth-sub{ text-align:center; color:var(--text-3); margin-bottom:20px; font-size:0.9em; }
 
-.auth-msg{ display:none; text-align:center; margin-bottom:15px; font-size:0.9em; padding:8px; border-radius:8px; }
+.auth-msg{ display:none; text-align:center; margin-bottom:16px; font-size:0.9em; padding:8px; border-radius:8px; }
 .auth-msg.show{ display:block; }
 .auth-msg.error{ color:#7a1f27; background:var(--danger-light); }
 .auth-msg.success{ color:#1e5e2f; background:var(--success-light); }
@@ -65,7 +65,7 @@ body{ margin:0; background:#fbe4e7; font-family:'DM Sans', sans-serif; color:var
 .auth-tab{ flex:1; padding:10px; border:none; background:none; cursor:pointer; color:var(--text-3); font-weight:600; border-bottom:2px solid transparent; }
 .auth-tab.active{ color:var(--accent); border-bottom-color:var(--accent); }
 
-.auth-field{ margin-bottom:15px; }
+.auth-field{ margin-bottom:16px; }
 .auth-field label{ display:block; margin-bottom:6px; font-weight:600; font-size:0.85em; color:var(--text-2); }
 .auth-field input, .auth-field select{
   width:100%; padding:16px 18px; border-radius:12px; border:1px solid #e5e5e5; font-size:0.95em; font-family:inherit;
@@ -100,7 +100,7 @@ body{ margin:0; background:#fbe4e7; font-family:'DM Sans', sans-serif; color:var
 /* Spinner — used by login/signup/submit buttons while loading */
 .spinner{
   display:inline-block; width:14px; height:14px; border:2px solid rgba(255,255,255,0.5);
-  border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; margin-right:6px; vertical-align:-2px;
+  border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; margin-right:6px; vertical-align:middle;
 }
 @keyframes spin{ to{ transform:rotate(360deg); } }
 
@@ -120,6 +120,8 @@ body{ margin:0; background:#fbe4e7; font-family:'DM Sans', sans-serif; color:var
 .alert-success{ background:var(--success-light); color:#1e5e2f; }
 .alert-error{ background:var(--danger-light); color:#7a1f27; }
 .field-hint{ font-size:0.8em; color:var(--text-3); margin-top:4px; }
+.duration-hint{ margin:0 0 16px; }
+.card .alert{ margin-top:16px; }
 
 /* ---------- Nav ---------- */
 nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 24px; background:var(--surface); box-shadow:var(--shadow); }
@@ -152,9 +154,9 @@ nav{ display:flex; align-items:center; justify-content:space-between; padding:14
 /* ---------- Cards / forms ---------- */
 .card{ background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin-bottom:20px; }
 .card-title{ font-size:1.15em; font-weight:700; margin-bottom:14px; }
-.field{ flex:1; margin-bottom:15px; }
-.field label{ display:block; margin-bottom:5px; font-weight:600; color:var(--text-2); }
-.field input, .field select, .field textarea{ width:100%; padding:10px; border:1px solid var(--border); border-radius:5px; font-family:inherit; }
+.field{ flex:1; margin-bottom:16px; }
+.field label{ display:block; margin-bottom:6px; font-weight:600; color:var(--text-2); }
+.field input, .field select, .field textarea{ width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; font-family:inherit; }
 
 /* ---------- Filters ---------- */
 .filter-bar{ display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
@@ -202,6 +204,7 @@ th{ font-size:0.8em; text-transform:uppercase; color:var(--text-3); }
 .history-item:last-child{ border-bottom:none; }
 .history-type{ font-weight:600; }
 .history-dates{ font-size:0.85em; color:var(--text-3); margin-top:2px; }
+.history-side{ display:flex; align-items:center; gap:12px; }
 .history-days{ font-weight:700; color:var(--accent); }
 
 /* ---------- HR department cards ---------- */
